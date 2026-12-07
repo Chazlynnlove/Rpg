@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://bcqw3haxi3kqi" path="res://player.gdshader" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bvtiw2sm5hefh" path="res://Player.gd" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://ctl3cnpbntol4" path="res://player.jpg" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d1bvl4qfhobb8" path="res://crank.tscn" id="4_1bvp3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pa3pj"]
 shader = ExtResource("1_0xm2m")
@@ -26,3 +27,5 @@ texture = ExtResource("2_h2yge")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=909485303]
 position = Vector2(553.5, 538)
 shape = SubResource("RectangleShape2D_s73fw")
+
+[node name="Crank" parent="." unique_id=1043401013 instance=ExtResource("4_1bvp3")]
