@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dfa0li304yb02"]
+
+[ext_resource type="Script" uid="uid://rf55hkvwwxmn" path="res://audio_controller.gd" id="1_qpnks"]
+[ext_resource type="AudioStream" uid="uid://buyenlm6xx4ec" path="res://music.wav" id="2_31uvl"]
+
+[node name="AudioController" type="Node2D" unique_id=1463273372]
+script = ExtResource("1_qpnks")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=2049897126]
+stream = ExtResource("2_31uvl")
