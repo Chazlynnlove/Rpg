@@ -9,12 +9,12 @@
 shader = ExtResource("1_0xm2m")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s73fw"]
-size = Vector2(77, 180)
+size = Vector2(83, 174)
 
 [node name="Node" type="Node" unique_id=1356612237]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1843185856]
-position = Vector2(0, -42)
+position = Vector2(3, 18)
 motion_mode = 1
 script = ExtResource("1_h2yge")
 
@@ -25,7 +25,15 @@ scale = Vector2(0.4915255, 0.55431753)
 texture = ExtResource("2_h2yge")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=909485303]
-position = Vector2(553.5, 538)
+position = Vector2(547.5, 535)
 shape = SubResource("RectangleShape2D_s73fw")
 
-[node name="Crank" parent="." unique_id=1043401013 instance=ExtResource("4_1bvp3")]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=949609953]
+position = Vector2(548, 536)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=792576373]
+
+[node name="Crank" parent="CanvasLayer" unique_id=1043401013 instance=ExtResource("4_1bvp3")]
+position = Vector2(17, -46)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=726228668]
