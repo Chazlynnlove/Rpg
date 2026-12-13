@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 AudioController="*uid://dfa0li304yb02"
+Crank="*uid://d1bvl4qfhobb8"
 
 [display]
 

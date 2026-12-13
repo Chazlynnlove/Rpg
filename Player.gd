@@ -3,6 +3,7 @@ extends CharacterBody2D
 const max_speed = 300
 const accel = 600
 const friction = 600
+var frames = 0
 
 var input = Vector2.ZERO
 
@@ -16,17 +17,25 @@ func get_input():
 	
 func player_movement(delta):
 	input = get_input()
-	if input.x > 0:
-		$AnimatedSprite2D.play("walk 1")
-	else:
-		$AnimatedSprite2D.play("walk 2")
-	
-	if input == Vector2.ZERO:
-		$AnimatedSprite2D.play("idle")
-		if velocity.length() > (friction * delta):
-			velocity -= velocity.normalized() * (friction * delta)
+	if $"../CanvasLayer/Crank".track >= 11:
+		$"../CanvasLayer/Crank".track = 0
+		$"../CanvasLayer/Crank".d = 0.0
+		frames = 100
+	if frames > 0:
+		frames -= 1
+		if input.x > 0:
+			$AnimatedSprite2D.play("walk 1")
 		else:
-			velocity = Vector2.ZERO
-	else:
-		velocity += (input * accel * delta)
-	move_and_slide()
+			$AnimatedSprite2D.play("walk 2")
+			
+		if input == Vector2.ZERO:
+			$AnimatedSprite2D.play("idle")
+			if velocity.length() > (friction * delta):
+					velocity -= velocity.normalized() * (friction * delta)
+			else:
+				velocity = Vector2.ZERO
+		else:
+			velocity += (input * accel * delta)
+		move_and_slide()
+	if frames == 0:
+		$"../CanvasLayer/Crank".spin = false
