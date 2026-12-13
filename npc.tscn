@@ -30,7 +30,7 @@ offset_right = 644.0
 offset_bottom = 611.0
 icon = ExtResource("2_kh24r")
 
-[node name="Label" type="Label" parent="." unique_id=598688489]
+[node name="Story" type="Label" parent="." unique_id=598688489]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
