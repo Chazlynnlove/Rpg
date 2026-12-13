@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://kiklybihgx25"]
+
+[ext_resource type="Script" uid="uid://ry1jv10ivmkp" path="res://npc_dialogue.gd" id="1_xxcha"]
+[ext_resource type="Texture2D" uid="uid://dyq51gswj2685" path="res://Screenshot 2026-12-13 11.57.02 AM.png" id="2_kh24r"]
+[ext_resource type="Texture2D" uid="uid://i0tjcg82loqv" path="res://60a3eeb9-da6d-4a26-84ae-5f77099be4f5.png" id="2_ul7y6"]
+
+[node name="Control" type="Control" unique_id=1398969668]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xxcha")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=966744131]
+layout_mode = 0
+offset_right = 1144.0
+offset_bottom = 651.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2130652186]
+position = Vector2(554, 334.00003)
+scale = Vector2(0.73082393, 0.5932765)
+texture = ExtResource("2_ul7y6")
+hframes = 16
+
+[node name="Button" type="Button" parent="." unique_id=256024904]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 539.0
+offset_right = 644.0
+offset_bottom = 611.0
+icon = ExtResource("2_kh24r")
+
+[node name="Label" type="Label" parent="." unique_id=598688489]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
