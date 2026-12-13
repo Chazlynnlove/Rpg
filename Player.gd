@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const max_speed = 600
-const accel = 1200
+const max_speed = 300
+const accel = 800
 const friction = 300
 
 var input = Vector2.ZERO
@@ -16,13 +16,17 @@ func get_input():
 	
 func player_movement(delta):
 	input = get_input()
+	if input.x > 0:
+		$AnimatedSprite2D.play("walk 1")
+	else:
+		$AnimatedSprite2D.play("walk 2")
 	
 	if input == Vector2.ZERO:
+		$AnimatedSprite2D.play("idle")
 		if velocity.length() > (friction * delta):
 			velocity -= velocity.normalized() * (friction * delta)
 		else:
 			velocity = Vector2.ZERO
 	else:
 		velocity += (input * accel * delta)
-		velocity = velocity.limit_length(max_speed)
 	move_and_slide()
