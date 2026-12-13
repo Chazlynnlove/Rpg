@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 const max_speed = 300
-const accel = 800
-const friction = 300
+const accel = 600
+const friction = 600
 
 var input = Vector2.ZERO
 
