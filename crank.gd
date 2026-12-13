@@ -1,24 +1,27 @@
 extends Node2D
 
-signal turnedKnob
+signal cranked(speed: float)
 
 var following := false
-const MAX_DIST := 7000
+var last_angle := 0.0
+const MAX_DIST := 7000.0
 
 func _physics_process(delta: float) -> void:
-	var mouseDist := get_global_mouse_position().distance_squared_to($crank.global_position)
-	if mouseDist < MAX_DIST and Input.is_action_just_pressed("click"):
+	var mouse_pos := get_global_mouse_position()
+	var mouse_dist := mouse_pos.distance_squared_to($knob.global_position)
+	
+	if mouse_dist < MAX_DIST and Input.is_action_just_pressed("click"):
 		following = true
+		last_angle = $knob.global_position.angle_to_point(mouse_pos)
+		
 	if Input.is_action_just_released("click"):
 		following = false
 		
-		
 	if following:
-		var ang := get_global_mouse_position().angle_to_point( $crank.global_position ) + PI/2
-		var d :Vector2= ($crank/crankpoint.position.rotated( $crank.rotation))
-		var a = $middlepoint.position.angle_to(d)
-		var finalAng :float= remap( a, -3.14, 3.14, 0, 100 )
-		print(finalAng)
-		var fang :float= lerp_angle( $crank.rotation, ang, 0.3  )
-		$crank.rotation = clamp(fang, -2,2)
-		emit_signal("turnedKnob", finalAng)
+		var target_angle: float = $knob.global_position.angle_to_point(mouse_pos) + PI / 2.0
+		var new_rotation: float = lerp_angle($knob.rotation, target_angle, 0.3)
+
+		var delta_spin: float = abs(angle_difference($knob.rotation, new_rotation))
+		$knob.rotation = new_rotation
+		
+		cranked.emit(delta_spin)

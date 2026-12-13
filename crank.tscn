@@ -1,27 +1,21 @@
 [gd_scene format=3 uid="uid://d1bvl4qfhobb8"]
 
 [ext_resource type="Script" uid="uid://wo1kenqdqt6w" path="res://crank.gd" id="1_bktix"]
-[ext_resource type="Texture2D" uid="uid://74cu3bu38a67" path="res://New Piskel (2).png" id="2_66x42"]
-[ext_resource type="Texture2D" uid="uid://c1qhohgccmhkw" path="res://New Piskel (3).png" id="3_ak333"]
+[ext_resource type="Texture2D" uid="uid://74cu3bu38a67" path="res://New Piskel (2).png" id="2_knob"]
 
-[node name="Crank" type="Node2D" unique_id=1043401013]
+[node name="Crank" type="Node2D"]
+position = Vector2(150, 150)
 script = ExtResource("1_bktix")
 
-[node name="back" type="Sprite2D" parent="." unique_id=945392787]
-position = Vector2(1012, 147.99997)
-scale = Vector2(0.14253952, 0.13488147)
-texture = ExtResource("2_66x42")
+[node name="back" type="Sprite2D" parent="."]
 
-[node name="crank" type="Marker2D" parent="." unique_id=1476610761]
+[node name="knob" type="Marker2D" parent="."]
 
-[node name="crank" type="Sprite2D" parent="crank" unique_id=367976576]
-position = Vector2(1006, 143)
-scale = Vector2(0.18180814, 0.17755185)
-texture = ExtResource("3_ak333")
-offset = Vector2(185.46826, 164.52417)
+[node name="crank" type="Sprite2D" parent="knob"]
+texture_filter = 1
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_knob")
 
-[node name="crankpoint" type="Marker2D" parent="crank" unique_id=140789137]
-position = Vector2(1094, 223)
+[node name="crankpoint" type="Marker2D" parent="knob"]
 
-[node name="middlepoint" type="Marker2D" parent="." unique_id=1774576156]
-position = Vector2(1006, 143)
+[node name="middlepoint" type="Marker2D" parent="."]
