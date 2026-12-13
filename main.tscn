@@ -547,3 +547,5 @@ animation = &"idle"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=792576373]
 
 [node name="Crank" parent="CanvasLayer" unique_id=800651994 instance=ExtResource("4_1bvp3")]
+
+[connection signal="max_track_reached" from="CanvasLayer/Crank" to="Player" method="_on_crank_max_track_reached"]
