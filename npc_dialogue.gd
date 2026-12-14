@@ -1,13 +1,13 @@
 extends Control
 
-var story: Array[String] = [
-	"What is the likes of you doing here, blocking my shade?!",
-	"I miss my private island. At least i dont have to deal with a bunch of ugly noobs. ",
-	"Get out of my way. If you are looking for something, it's not here.",
-	"Go find villager jessie.",
-	"Villager Jessie is in the park.",
-	"And while you are at it, go fill my hot cocoa.",
-	"Now GOOD RIDDANCE!!!"
+var story: Array[String] = [ "Hello, peasant boy.", 
+"hmm.. you arent very nice-looking.", 
+"But since i am a nobel princess, i will answer you", 
+"Villager Tom Nook is chillin at the beach, better than you will ever be.", 
+"Villager Jessie is in the park.", 
+"And I am out here living my best life out here in the village.", 
+"Now, if you wanna live here, GET TO WORK!", 
+"now you are under me employment; you must work for me and do my command."
 ]
 
 var page: int = 0

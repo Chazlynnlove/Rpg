@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://80y75w61333j"]
 
-[ext_resource type="Script" uid="uid://ry1jv10ivmkp" path="res://npc_dialogue.gd" id="1_pqa3y"]
+[ext_resource type="Script" uid="uid://drkmefiebxkhe" path="res://tom_dialogue.gd" id="1_pqa3y"]
 [ext_resource type="Texture2D" uid="uid://cpxxtic50vvuy" path="res://backgroundColorGrass.png" id="2_3c7sr"]
 [ext_resource type="Texture2D" uid="uid://dk22kglvmo7ap" path="res://Tom Nook Walk (1).png" id="3_pqa3y"]
 [ext_resource type="Texture2D" uid="uid://dyq51gswj2685" path="res://Screenshot 2026-12-13 11.57.02 AM.png" id="4_7dg1y"]
@@ -42,3 +42,5 @@ offset_top = 46.0
 offset_right = 574.0
 offset_bottom = 69.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
