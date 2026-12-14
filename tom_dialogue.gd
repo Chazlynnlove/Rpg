@@ -27,6 +27,7 @@ func _on_button_pressed() -> void:
 	if page < sto.size():
 		update_page()
 	else:
+		Win.win += 1
 		print("Attempting to change scene...")
 		var error = get_tree().change_scene_to_file("res://main.tscn")
 		if error != OK:

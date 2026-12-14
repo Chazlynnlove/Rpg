@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 AudioController="*uid://dfa0li304yb02"
 Crank="*uid://d1bvl4qfhobb8"
+Win="*uid://b7l4uuui7styc"
 
 [display]
 
