@@ -8,7 +8,7 @@ This is an Animal Crossing-style game where the world around you is filled with 
 
 To play, spin the dial left a bunch of times. Then you can control the character with WASD. It's like a wind-up toy, so you have to crank the dial once in a while.
 Interact with Belle, Villager Julia, and Tom while looking through the town
-![Uploading Screenshot 2026-12-13 183920.png…]()
+![Uploading Screenshot 2026-12-13 183920.png…]
 
 
 ## Production Process
