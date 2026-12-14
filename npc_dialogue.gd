@@ -1,28 +1,36 @@
 extends Control
 
-var story = [
-	"Hello, peasant boy.",
-	"hmm.. you arent very nice-looking.",
-	"But since i am a nobel princess, i will answer you",
-	"Villager Tom Nook is chillin at the beach, better than you will ever be.",
+var story: Array[String] = [
+	"What is the likes of you doing here, blocking my shade?!",
+	"I miss my private island. At least i dont have to deal with a bunch of ugly noobs. ",
+	"Get out of my way. If you are looking for something, it's not here.",
+	"Go find villager jessie.",
 	"Villager Jessie is in the park.",
-	"And I am out here living my best life out here in the village.",
-	"Now, if you wanna live here, GET TO WORK!",
-	"now you are under me employment; you must work for me and do my command."
+	"And while you are at it, go fill my hot cocoa.",
+	"Now GOOD RIDDANCE!!!"
 ]
 
-var page = 0
+var page: int = 0
+
+@onready var button: Button = %Button
+@onready var story_label: Label = %Story
 
 func _ready() -> void:
-	$Button.pressed.connect(_on_button_pressed)
+	if not button.pressed.is_connected(_on_button_pressed):
+		button.pressed.connect(_on_button_pressed)
 	update_page()
 
 func _on_button_pressed() -> void:
+	print("Button clicked! Current page: ", page, " / Total: ", story.size())
 	page += 1
 	if page < story.size():
 		update_page()
 	else:
-		get_tree().change_scene_to_file("res://main.tscn")
+		print("Attempting to change scene...")
+		var error = get_tree().change_scene_to_file("res://main.tscn")
+		if error != OK:
+			print("Scene change failed with error code: ", error)
+
 
 func update_page() -> void:
-	$Story.text = story[page]
+	story_label.text = story[page]

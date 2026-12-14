@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c3e72ca5v205u"]
+
+[ext_resource type="Texture2D" uid="uid://i0tjcg82loqv" path="res://60a3eeb9-da6d-4a26-84ae-5f77099be4f5.png" id="1_f7cmv"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=1343405605]
+scale = Vector2(0.26278418, 0.23200756)
+texture = ExtResource("1_f7cmv")
+hframes = 16
